@@ -1,0 +1,8 @@
+Planet, Moon, and Sun textures by Solar System Scope
+https://www.solarsystemscope.com/textures/
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+The 2K JPEG maps are bundled with shorter filenames. The explorer samples
+them onto illuminated spheres. Earth uses the day map and Venus uses the
+atmosphere map. Lighting and surface orientations are illustrative.
