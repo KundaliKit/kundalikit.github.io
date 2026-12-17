@@ -1,5 +1,6 @@
 const scope = new URL(self.registration.scope)
-const build = Number(new URL(self.location.href).searchParams.get('build'))
+// Existing registrations may still request this script with an older build in the URL.
+const build = 1797486059175
 const prefix = `kundali-kit-offline:${scope.pathname}:`
 const cacheName = prefix + build
 const manifestUrl = new URL('offline-assets.json', scope)
@@ -31,7 +32,11 @@ async function prepareOffline() {
     const url = new URL(name, scope)
     const existing = previous.find(release => release?.assets[name] === integrity)
     const cached = await existing?.cache.match(url)
-    const file = cached ?? await fetch(url, { integrity }).catch(() => fetch(url, { integrity, cache: 'reload' }))
+    const file = cached ?? await fetch(url, { integrity }).catch(() => {
+      const freshUrl = new URL(url)
+      freshUrl.searchParams.set('build', String(build))
+      return fetch(freshUrl, { integrity, cache: 'no-store' })
+    })
     if (!file.ok) throw new Error(`Offline asset could not be loaded: ${name}`)
     await cache.put(url, file)
   }))
@@ -42,7 +47,7 @@ async function prepareOffline() {
   await cache.put(manifestUrl, response)
 }
 
-self.addEventListener('install', event => event.waitUntil(prepareOffline()))
+self.addEventListener('install', event => event.waitUntil(prepareOffline().then(() => self.skipWaiting())))
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
@@ -65,18 +70,20 @@ self.addEventListener('fetch', event => {
 
   event.respondWith((async () => {
     const cache = await caches.open(cacheName)
-    if (request.mode === 'navigate' && (url.pathname === scope.pathname || url.pathname === indexUrl.pathname)) {
-      return await cache.match(indexUrl) ?? fetch(request)
-    }
-
-    const cached = await cache.match(request)
-    if (cached) return cached
     if (url.pathname.startsWith(`${scope.pathname}assets/`)) {
+      const cached = await cache.match(request)
+      if (cached) return cached
       for (const version of (await storedBuilds()).filter(version => version < build)) {
         const older = await caches.match(request, { cacheName: prefix + version })
         if (older) return older
       }
+      return fetch(request)
     }
-    return fetch(request)
+
+    // HTML and publicly named assets can change at the same URL between releases.
+    const navigation = request.mode === 'navigate' && (url.pathname === scope.pathname || url.pathname === indexUrl.pathname)
+    const response = await fetch(request, { cache: 'no-cache' }).catch(() => undefined)
+    if (response?.ok) return response
+    return await cache.match(navigation ? indexUrl : request) ?? response ?? Response.error()
   })())
 })
