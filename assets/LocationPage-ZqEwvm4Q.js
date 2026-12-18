@@ -1,0 +1,1 @@
+import{$ as e,et as t,pt as n}from"./index-BAkEg4WS.js";var r=n();function i({title:n,language:i,digits:a,dailyLocation:o}){return(0,r.jsx)(e,{title:n,id:`location`,className:`page-detail`,children:(0,r.jsx)(t,{...o,language:i,digits:a,expanded:!0})})}export{i as default};
