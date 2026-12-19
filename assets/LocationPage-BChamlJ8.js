@@ -1,0 +1,1 @@
+import{Et as e,ft as t,pt as n}from"./index-BTB4LiRq.js";var r=e();function i({title:e,language:i,digits:a,dailyLocation:o}){return(0,r.jsx)(t,{title:e,id:`location`,className:`page-detail`,children:(0,r.jsx)(n,{...o,language:i,digits:a,expanded:!0})})}export{i as default};
