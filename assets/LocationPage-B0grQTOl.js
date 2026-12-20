@@ -1,1 +1,0 @@
-import{Q as e,Z as t,dt as n}from"./index-CxtCKNRX.js";var r=n();function i({title:n,language:i,digits:a,dailyLocation:o}){return(0,r.jsx)(t,{title:n,id:`location`,className:`page-detail`,children:(0,r.jsx)(e,{...o,language:i,digits:a,expanded:!0})})}export{i as default};
