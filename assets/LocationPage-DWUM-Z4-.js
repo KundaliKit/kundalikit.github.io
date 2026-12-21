@@ -1,0 +1,1 @@
+import{At as e,_t as t,gt as n}from"./index-CzZ9pQun.js";var r=e();function i({title:e,language:i,digits:a,dailyLocation:o}){return(0,r.jsx)(n,{title:e,id:`location`,className:`page-detail`,children:(0,r.jsx)(t,{...o,language:i,digits:a,expanded:!0})})}export{i as default};

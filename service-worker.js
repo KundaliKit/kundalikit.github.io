@@ -1,6 +1,6 @@
 const scope = new URL(self.registration.scope)
 // Existing registrations may still request this script with an older build in the URL.
-const build = 1797825497582
+const build = 1797830172949
 const prefix = `kundali-kit-offline:${scope.pathname}:`
 const cacheName = prefix + build
 const manifestUrl = new URL('offline-assets.json', scope)
