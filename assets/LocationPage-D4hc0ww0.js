@@ -1,1 +1,0 @@
-import{Ct as e,lt as t,ut as n}from"./index-CnkEQ5v9.js";var r=e();function i({title:e,language:i,digits:a,dailyLocation:o}){return(0,r.jsx)(t,{title:e,id:`location`,className:`page-detail`,children:(0,r.jsx)(n,{...o,language:i,digits:a,expanded:!0})})}export{i as default};

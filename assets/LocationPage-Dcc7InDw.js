@@ -1,0 +1,1 @@
+import{_t as e,gt as t,jt as n}from"./index-7ELXlmvx.js";var r=n();function i({title:n,language:i,digits:a,dailyLocation:o}){return(0,r.jsx)(t,{title:n,id:`location`,className:`page-detail`,children:(0,r.jsx)(e,{...o,language:i,digits:a,expanded:!0})})}export{i as default};
