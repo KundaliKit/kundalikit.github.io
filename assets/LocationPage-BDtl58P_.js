@@ -1,1 +1,0 @@
-import{Nt as e,vt as t,yt as n}from"./index-CDjUNYbx.js";var r=e();function i({title:e,language:i,digits:a,dailyLocation:o}){return r.jsx(t,{title:e,id:`location`,className:`page-detail`,children:r.jsx(n,{...o,language:i,digits:a,expanded:!0})})}export{i as default};
