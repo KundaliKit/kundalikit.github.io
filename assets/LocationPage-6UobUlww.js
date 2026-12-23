@@ -1,0 +1,1 @@
+import{Kt as e,qt as t,sn as n}from"./index-B2S1uQsV.js";var r=n();function i({title:n,language:i,digits:a,dailyLocation:o}){return r.jsx(e,{title:n,id:`location`,className:`page-detail`,children:r.jsx(t,{...o,language:i,digits:a,expanded:!0})})}export{i as default};
