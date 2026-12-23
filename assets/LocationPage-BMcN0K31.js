@@ -1,0 +1,1 @@
+import{Dt as e,Ht as t,Ot as n}from"./index-BThSBMQc.js";var r=t();function i({title:t,language:i,digits:a,dailyLocation:o}){return r.jsx(e,{title:t,id:`location`,className:`page-detail`,children:r.jsx(n,{...o,language:i,digits:a,expanded:!0})})}export{i as default};
