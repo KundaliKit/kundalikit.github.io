@@ -1,0 +1,1 @@
+import{Ht as e,Vt as t,nn as n}from"./index-BaDK-VW7.js";var r=n();function i({title:n,language:i,digits:a,dailyLocation:o}){return r.jsx(t,{title:n,id:`location`,className:`page-detail`,children:r.jsx(e,{...o,language:i,digits:a,expanded:!0})})}export{i as default};
